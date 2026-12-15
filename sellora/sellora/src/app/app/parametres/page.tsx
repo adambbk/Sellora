@@ -1,0 +1,6 @@
+import {ctx} from '@/lib/ctx';import {card,btn2} from '@/lib/ui';import {requestDeletion} from '../actions';import {PageHeader,Notice} from '@/components/ui';import {Download} from 'lucide-react';
+export default async function P({searchParams:sp0}:{searchParams:Promise<{ok?:string}>}){const searchParams=await sp0;const {user,biz}=await ctx();
+ return <div className="max-w-2xl"><PageHeader title="Paramètres" sub="Votre compte et vos données"/>{searchParams.ok&&<Notice tone="green">Demande enregistrée.</Notice>}
+  <div className={card}><h2 className="font-semibold">Compte</h2><dl className="mt-3 grid grid-cols-[8rem_1fr] gap-y-2 text-sm"><dt className="text-mu">Email</dt><dd>{user.email}</dd><dt className="text-mu">Activité</dt><dd>{biz.name}</dd></dl></div>
+  <div className={card+' mt-4'}><h2 className="font-semibold">Vos données</h2><p className="mt-1 text-sm text-mu">Conformément au RGPD, vous pouvez exporter vos clients ou demander la suppression de vos données.</p>
+   <div className="mt-4 flex flex-wrap gap-2"><a href="/app/export" className={btn2}><Download className="size-4" aria-hidden/>Exporter mes clients (CSV)</a><form action={requestDeletion}><button className={btn2}>Demander la suppression de mes données</button></form></div></div></div>}
