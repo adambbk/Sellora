@@ -8,3 +8,5 @@ L'application Next.js contient le front ET le back (server actions, routes /api)
 6. Stripe > Developers > Webhooks > Add endpoint : https://TON-SITE/api/stripe/webhook, option « Écouter les événements sur les comptes connectés », événement checkout.session.completed. Copie le « Signing secret » (whsec_…) dans STRIPE_WEBHOOK_SECRET sur Vercel, puis Redeploy.
 7. Stripe : active Connect (Settings > Connect) pour permettre aux vendeurs de connecter leur compte.
 
+8. 
+
