@@ -1,0 +1,9 @@
+import {ctx} from '@/lib/ctx';import {card,eur} from '@/lib/ui';import {PageHeader,Stat} from '@/components/ui';
+export default async function P(){const {sb,bid}=await ctx();
+ const {data:os=[]}:any=await sb.from('orders').select('status,payment_status,total,customers(name),order_items(name,qty,unit_price)').eq('business_id',bid);
+ const ok=os.filter((o:any)=>o.status!='cancelled'),top:Record<string,number>={},cl:Record<string,number>={};
+ ok.forEach((o:any)=>{o.order_items.forEach((i:any)=>top[i.name]=(top[i.name]||0)+i.unit_price*i.qty);const n=o.customers?.name||'Inconnu';cl[n]=(cl[n]||0)+Number(o.total)});
+ const sort=(m:Record<string,number>)=>Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,5);const can=os.filter((o:any)=>o.status=='cancelled').length;
+ const K=[['Commandes',os.length],['Taux d’annulation',os.length?Math.round(can/os.length*100)+' %':'0 %'],['Payées',os.filter((o:any)=>o.payment_status=='paid').length],['Non payées',ok.filter((o:any)=>o.payment_status!='paid').length]];
+ const L=(t:string,m:Record<string,number>)=>{const r=sort(m),mx=r[0]?.[1]||1;return <div className={card}><h2 className="mb-3 font-semibold">{t}</h2>{r.length?<ul className="space-y-3">{r.map(([k,v])=><li key={k} className="text-sm"><div className="flex justify-between gap-2"><span className="truncate">{k}</span><b className="tabular-nums">{eur(v)}</b></div><div className="mt-1 h-1.5 rounded-full bg-bg"><div className="h-full rounded-full bg-brand" style={{width:Math.max(v/mx*100,4)+'%'}}/></div></li>)}</ul>:<p className="text-sm text-mu">Pas encore de données.</p>}</div>};
+ return <div><PageHeader title="Statistiques" sub="Sur l’ensemble de vos commandes"/><div className="mb-4 grid grid-cols-2 gap-4 lg:grid-cols-4">{K.map(([t,v])=><Stat key={t as string} label={t as string} value={v}/>)}</div><div className="grid gap-4 md:grid-cols-2">{L('Chiffre d’affaires par produit',top)}{L('Meilleurs clients',cl)}</div></div>}
