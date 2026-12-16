@@ -1,17 +1,30 @@
 import type { Config } from 'tailwindcss';
+
+// Les couleurs viennent de variables CSS (voir globals.css) : thème sombre par défaut,
+// et thème clair (classe .theme-light) pour les pages publiques des boutiques.
+const v = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
+
 export default {
   content: ['./src/**/*.{ts,tsx}'],
   theme: { extend: {
     colors: {
-      bg: '#F8F7FC', card: '#FFFFFF', line: '#E7E5EF', tx: '#17182B', mu: '#626276',
-      brand: { DEFAULT: '#5935F5', 700: '#4526D8', 50: '#F0EDFF', 300: '#927BFF', 400: '#7B5CFF' },
+      bg: v('bg'), card: v('card'), line: v('line'), tx: v('tx'), mu: v('mu'),
+      accent: v('accent'),
+      brand: { DEFAULT: v('brand'), 700: v('brand-700'), 50: v('brand-50'), 300: v('brand-300'), 400: v('brand-400') },
       navy: '#171D50',
       snap: '#FFE14D',
+      mint: '#34D399',
+    },
+    backgroundImage: {
+      surface: 'linear-gradient(160deg, rgb(var(--sf) / .92), rgb(var(--st) / .92))',
+      'cta': 'linear-gradient(90deg, #14B8A6, #2B8CF0)',
     },
     fontFamily: { sans: ['"Public Sans Variable"', '"Public Sans"', '"Segoe UI"', 'system-ui', '-apple-system', 'Roboto', 'Arial', 'sans-serif'] },
     boxShadow: {
-      card: '0 1px 2px rgba(23,29,80,.04), 0 8px 24px -12px rgba(89,53,245,.18)',
-      lift: '0 14px 34px -12px rgba(89,53,245,.35)',
+      card: '0 1px 2px rgba(0,0,0,.25), 0 14px 34px -16px rgba(0,0,0,.55)',
+      lift: '0 18px 40px -14px rgba(109,77,255,.5)',
+      cta: '0 10px 28px -10px rgba(43,140,240,.75)',
+      mint: '0 10px 28px -10px rgba(52,211,153,.7)',
     },
     keyframes: {
       'fade-up': { from: { opacity: '0', transform: 'translateY(14px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
@@ -20,9 +33,9 @@ export default {
       'width-in': { from: { width: '0' } },
       float: { '0%,100%': { transform: 'translate3d(0,0,0)' }, '50%': { transform: 'translate3d(0,-22px,0)' } },
       shimmer: { from: { backgroundPosition: '200% 0' }, to: { backgroundPosition: '-200% 0' } },
+      twinkle: { '0%,100%': { opacity: '.35' }, '50%': { opacity: '1' } },
     },
     animation: {
-      // "backwards" : l'état final redevient normal après l'animation (pas de transform résiduel).
       'fade-up': 'fade-up .55s cubic-bezier(.22,1,.36,1) backwards',
       pop: 'pop .4s cubic-bezier(.22,1,.36,1) backwards',
       grow: 'grow .8s cubic-bezier(.22,1,.36,1) backwards',
@@ -30,6 +43,7 @@ export default {
       'float-slow': 'float 9s ease-in-out infinite',
       'float-slower': 'float 13s ease-in-out infinite reverse',
       shimmer: 'shimmer 1.8s linear infinite',
+      twinkle: 'twinkle 4s ease-in-out infinite',
     },
   } },
   plugins: [],
